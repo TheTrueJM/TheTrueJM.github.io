@@ -1,0 +1,147 @@
+"use client";
+
+import { useState } from "react";
+import { Project } from "@/data/types";
+import Icon from "@/components/Icon";
+
+
+export default function ProjectCard({ project, isReversed }: { project: Project; isReversed: boolean }) {
+  const [mediaIndex, setMediaIndex] = useState(0);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const handleNext = () => setMediaIndex((prev) => (prev + 1) % project.media.length);
+  const handlePrev = () => setMediaIndex((prev) => (prev - 1 + project.media.length) % project.media.length);
+
+  const currentMedia = project.media[mediaIndex];
+  const isImage = currentMedia.type === "image";
+
+  return (
+    <div className={`flex flex-col lg:flex-row gap-10 ${isReversed ? "lg:flex-row-reverse" : ""}`}>
+      {/* Media Section - square, flat design */}
+      <div className="w-full lg:w-112 shrink-0">
+        <div className="w-full h-64 lg:h-80 bg-background-subtle border border-border-subtle rounded-lg overflow-hidden relative project-card-media surface-transition">
+          {isImage ? (
+            <img
+              src={currentMedia.url}
+              alt={currentMedia.label}
+              className="w-full h-full object-contain flex items-center justify-center"
+            />
+          ) : (
+            <iframe
+              src={currentMedia.url}
+              className="w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          )}
+          
+          {/* Media counter */}
+          {project.media.length > 1 && (
+            <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-[12px] font-mono px-2 py-0.5">
+              {mediaIndex + 1} / {project.media.length}
+            </div>
+          )}
+
+          {/* Carousel controls */}
+           {project.media.length > 1 && (
+             <>
+               <div className="absolute inset-y-0 left-0 flex items-center">
+                 <button
+                   onClick={handlePrev}
+                   className="w-9 h-9 bg-white/70 hover:bg-white text-primary rounded flex items-center justify-center transition-opacity opacity-0 hover:opacity-100"
+                   aria-label="Previous image"
+                 >
+                   <Icon baseIconName="chevron-left-dark" size={20} className="text-lg" alt="Previous" />
+                 </button>
+               </div>
+               <div className="absolute inset-y-0 right-0 flex items-center">
+                 <button
+                   onClick={handleNext}
+                   className="w-9 h-9 bg-white/70 hover:bg-white text-primary rounded flex items-center justify-center transition-opacity opacity-0 hover:opacity-100"
+                   aria-label="Next image"
+                 >
+                   <Icon baseIconName="chevron-right-dark" size={20} className="text-lg" alt="Next" />
+                 </button>
+               </div>
+             </>
+           )}
+        </div>
+      </div>
+
+
+      {/* Content Section */}
+      <div 
+        className={`flex-1 flex flex-col justify-center lg:overflow-hidden transition-all duration-300`}
+      >
+        {/* Title with year */}
+        <div>
+          <h3 className="font-headline font-semibold text-subheading text-primary">
+            {project.title}
+            <span className="font-body font-normal text-body-sm text-on-background-soft ml-2">
+              ({project.year})
+            </span>
+          </h3>
+        </div>
+
+        {/* Description with scroll - fills remaining space */}
+        <div className="relative flex-1 lg:flex-none min-h-0">
+          <div
+            id="project-description"
+            className={`
+              ${isExpanded ? "max-h-96 lg:max-h-144" : "max-h-32 lg:max-h-48"}
+              font-body text-body text-on-background-muted overflow-y-auto scroll-smooth pr-1 custom-scrollbar
+            `}
+          >
+            {project.description.map((paragraph, index) => (
+              <p
+                key={index}
+                className={`${index > 0 ? "mt-3" : ""} last:mb-0`}
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          
+          {/* Expand/collapse button - always visible */}
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="font-mono text-body-sm text-primary uppercase tracking-wider hover:underline mt-1 mb-3 inline-flex items-center gap-1.5 transition-colors duration-200"
+            aria-expanded={isExpanded}
+            aria-controls="project-description"
+          >
+            {isExpanded ? "View less" : "View more"}
+          </button>
+        </div>
+
+        {/* Tags */}
+        <div className="flex flex-wrap gap-2 mt-auto">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="font-mono text-body-sm text-on-background-muted bg-surface-muted border border-border-subtle rounded-lg px-2.5 py-1"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {/* Links */}
+        <div className="flex flex-wrap gap-5 pt-1">
+          {project.links.map((link) => (
+            <a
+              key={link.label}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`font-mono text-body-sm text-primary uppercase tracking-wider hover:underline transition-colors duration-200 ${link.icon ? 'flex items-center gap-1.5' : ''}`}
+            >
+              <Icon baseIconName={link.icon} baseFolderName="links" size={18} className="text-base" alt={link.label} hasThemeVariant={true} />
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
