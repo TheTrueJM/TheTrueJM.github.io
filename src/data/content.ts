@@ -240,8 +240,8 @@ export const EDUCATION_DATA: TimelineEntry[] = [
     location: "Mango Hill, Moreton Bay Region, QLD, Australia",
     description: [
       "Grade: 99.20 ATAR",
-      "Subjects include Digital Solutions, Specialist Mathematics, Mathematical Methods, Physics, General English, Relegion & Ethics",
-      "Highest Achievement in Subject Awards: Digital Solutions, Specialist Mathematics, Physics, Relegion & Ethics",
+      "Subjects include Digital Solutions, Specialist Mathematics, Mathematical Methods, Physics, General English, Religion & Ethics",
+      "Highest Achievement in Subject Awards: Digital Solutions, Specialist Mathematics, Physics, Religion & Ethics",
       "Academic Excellence Gold Award (2022 & 2023)",
       "College Diligence Gold Award (2023)",
       "AIP's Certificate for Excellence in Physics (2023)"
