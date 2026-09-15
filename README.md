@@ -8,7 +8,7 @@ This is my personal portfolio website showcasing my software development project
 
 ### Live Site
 
-View the deployed portfolio: **https://thetruemj.github.io/**
+View the deployed portfolio: **https://thetruejm.github.io/**
 
 ### Contacts
 
