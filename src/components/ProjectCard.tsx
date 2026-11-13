@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { Project } from "@/data/types";
 import Icon from "@/components/Icon";
+import MediaOverlay from "@/components/MediaOverlay";
 
 
 export default function ProjectCard({ project, isReversed }: { project: Project; isReversed: boolean }) {
   const [mediaIndex, setMediaIndex] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
   const handleNext = () => setMediaIndex((prev) => (prev + 1) % project.media.length);
   const handlePrev = () => setMediaIndex((prev) => (prev - 1 + project.media.length) % project.media.length);
@@ -21,11 +23,20 @@ export default function ProjectCard({ project, isReversed }: { project: Project;
       <div className="w-full lg:w-112 shrink-0">
         <div className="w-full h-64 lg:h-80 bg-background-subtle border border-border-subtle rounded-lg overflow-hidden relative project-card-media surface-transition">
           {isImage ? (
-            <img
-              src={currentMedia.url}
-              alt={currentMedia.label}
-              className="w-full h-full object-contain flex items-center justify-center"
-            />
+            <button
+              onClick={() => setIsOverlayOpen(true)}
+              className="w-full h-full block cursor-zoom-in"
+              aria-label={`View ${currentMedia.label} fullscreen`}
+            >
+              <img
+                src={currentMedia.url}
+                alt={currentMedia.label}
+                className="w-full h-full object-contain flex items-center justify-center"
+              />
+            </button>
+          ) : isOverlayOpen ? (
+            // Unmount the card's video while the fullscreen copy is open, so they don't both play
+            <div className="w-full h-full" />
           ) : (
             <iframe
               src={currentMedia.url}
@@ -36,6 +47,15 @@ export default function ProjectCard({ project, isReversed }: { project: Project;
             />
           )}
           
+          <button
+            onClick={() => setIsOverlayOpen(true)}
+            className="absolute top-3 right-3 z-10 w-8 h-8 bg-black/60 hover:bg-black/80 backdrop-blur-sm text-white flex items-center justify-center transition-colors duration-200"
+            aria-label={`View ${currentMedia.label} fullscreen`}
+            title="View fullscreen"
+          >
+            <Icon baseIconName="fullscreen-light" size={20} className="text-lg" alt="Fullscreen" />
+          </button>
+
           {/* Media counter */}
           {project.media.length > 1 && (
             <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-[12px] font-mono px-2 py-0.5">
@@ -68,6 +88,16 @@ export default function ProjectCard({ project, isReversed }: { project: Project;
            )}
         </div>
       </div>
+
+      {isOverlayOpen && (
+        <MediaOverlay
+          media={project.media}
+          index={mediaIndex}
+          onPrev={handlePrev}
+          onNext={handleNext}
+          onClose={() => setIsOverlayOpen(false)}
+        />
+      )}
 
 
       {/* Content Section */}
