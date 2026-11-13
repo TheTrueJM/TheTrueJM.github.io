@@ -7,7 +7,7 @@ interface ProjectSectionProps {
 
 export default function ProjectSection({ projects }: ProjectSectionProps) {
   return (
-    <section id="projects" className="py-12">
+    <section className="py-12">
       <div className="w-full px-6 md:px-10">
         {/* Section heading */}
         <div className="mb-6">

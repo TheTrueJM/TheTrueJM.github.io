@@ -1,6 +1,6 @@
 export default function About({ paragraphs }: { paragraphs: string[] }) {
   return (
-    <section id="about" className="flex justify-center py-12">
+    <section className="flex justify-center py-12">
       {/* Content - narrow width for readability, left-aligned */}
       <div className="w-full px-6 md:px-10">
         {/* Section heading */}

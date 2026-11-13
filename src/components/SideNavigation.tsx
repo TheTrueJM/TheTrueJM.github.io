@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useTheme } from "@/components/ThemeProvider";
 
 
@@ -21,21 +22,66 @@ const NAV_SECTIONS: SectionLink[] = [
 
 export default function SideNavigation() {
   const { theme, toggleTheme } = useTheme();
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  useEffect(() => {
+    let frame = 0;
+
+    const updateActive = () => {
+      frame = 0;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        setActiveId(NAV_SECTIONS[NAV_SECTIONS.length - 1].id);
+        return;
+      }
+
+      // The active section is the last one whose top has passed 40% down the viewport
+      let current: string | null = null;
+      for (const section of NAV_SECTIONS) {
+        const element = document.getElementById(section.id);
+        if (element && element.getBoundingClientRect().top <= window.innerHeight * 0.4) {
+          current = section.id;
+        }
+      }
+      setActiveId(current);
+    };
+
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
 
   return (
     <nav className="fixed right-6 md:right-8 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-4 items-end">
-      {NAV_SECTIONS.map((section) => (
-        <a
-          key={section.id}
-          href={`#${section.id}`}
-          className="group flex items-center gap-3 text-on-background-muted hover:text-accent transition-colors duration-200"
-        >
-          <span className="font-mono text-body-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-            {section.label}
-          </span>
-          <span className="w-4 h-4 rounded-full border border-on-background-muted group-hover:bg-accent group-hover:border-accent transition-all duration-200" />
-        </a>
-      ))}
+      {NAV_SECTIONS.map((section) => {
+        const isActive = section.id === activeId;
+        return (
+          <a
+            key={section.id}
+            href={`#${section.id}`}
+            aria-current={isActive ? "location" : undefined}
+            className={`group flex items-center gap-3 hover:text-accent transition-colors duration-200 ${isActive ? "text-accent" : "text-on-background-muted"}`}
+          >
+            <span className="font-mono text-body-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200">
+              {section.label}
+            </span>
+            <span
+              className={`w-4 h-4 rounded-full border group-hover:bg-accent group-hover:border-accent transition-all duration-200 ${
+                isActive ? "bg-accent border-accent scale-110" : "border-on-background-muted"
+              }`}
+            />
+          </a>
+        );
+      })}
       
       {/* Theme Toggle */}
       <button
@@ -43,7 +89,7 @@ export default function SideNavigation() {
         className="group flex items-center gap-3 text-on-background-muted hover:text-accent transition-colors duration-200 mt-2 pt-2 border-t border-border-subtle"
         aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
       >
-        <span className="font-mono text-body-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+        <span className="font-mono text-body-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200">
           {theme === "light" ? "Dark" : "Light"}
         </span>
         <span className="w-4 h-4 rounded-full border border-on-background-muted group-hover:bg-accent group-hover:border-accent transition-all duration-200">

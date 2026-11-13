@@ -3,7 +3,7 @@ import Icon from '@/components/Icon';
 
 export default function SkillsSection({ categories }: { categories: SkillCategory[] }) { 
   return (
-    <section className="py-12" id="skills">
+    <section className="py-12">
       <div className="w-full px-6 md:px-10">
         {/* Section heading */}
         <div className="mb-6">

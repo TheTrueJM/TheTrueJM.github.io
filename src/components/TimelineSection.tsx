@@ -3,7 +3,7 @@ import { TimelineEntry } from '@/data/types';
 export default function TimelineSection({ title, items }: { title: string; items: TimelineEntry[]; }) {
 
   return (
-    <section id={title.toLowerCase()} className="py-12">
+    <section className="py-12">
       <div className="w-full px-6 md:px-10">
         {/* Section heading */}
         <div className="mb-6">

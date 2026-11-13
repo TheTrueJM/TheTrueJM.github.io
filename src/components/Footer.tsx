@@ -25,7 +25,7 @@ export default function Footer(
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-body text-on-background hover:text-primary underline underline-offset-4 transition-colors duration-200"
+              className="font-mono text-body text-on-background hover:text-accent underline underline-offset-4 transition-colors duration-200"
             >
               {link.label}
             </Link>
