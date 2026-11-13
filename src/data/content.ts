@@ -17,25 +17,23 @@ export const ABOUT_DATA = {
 
 export const PROJECTS_DATA: Project[] = [
   {
-    title: "Study Mates",
-    year: "Jan 2026 - Ongoing",
+    title: "ScriptScore",
+    year: "Oct - Nov 2026",
     description: [
-      "A real-time web application that simplifies the process of forming study groups within university classes. Tutors host shared sessions for students to join and input their individual expectations around teamwork, such as academic performance and availability. A custom-built matching algorithm then automatically assigns students into compatible study groups based on mutual expectations. Students are given a brief socialisation period to discuss and assess each other's potential as future teammates.",
-      "Developed with a Flask backend and React frontend, the application leverages WebSockets (via Socket.IO) to handle live session communication, ensuring updates are synced across all connected users. Tutorial sessions progress through three key stages: lobby, group assignment, and discussion time. This process enables students to receive their group, relocate to it, and converse with their assigned teammates.",
-      "Led a team of 4 developers, establishing structured workflows and task delegations to ensure efficient delivery. The prototype was trialed within real QUT university units, reaching 250+ students over a 2-week pilot period."
+      "A serverless Python autograder platform where learners submit code solutions and receive automated verdicts within seconds. The system grades submissions asynchronously in isolated sandboxes, separating user requests from system workers using an intermediary queue to handle demand efficiently.",
+      "Built entirely on AWS serverless cloud services including ECS for container workers, Lambda functions for API handling, DynamoDB for submission tracking, S3 for code and test suites storage, CloudFront for edge caching of problem catalogs, and ElastiCache Memcached for verdict reuse. Implements auto-scaling based on queue demand rather than CPU utilisation, scaling from zero tasks when idle to five under load.",
+      "Developed independently over 1 month as an academic project. Implemented the complete serverless architecture including grader sandbox with multi-layer security (identity drop, secrets scrubbing, resource limits, audit hook tripwire), asynchronous workflow with conditional writes for idempotent results, and edge/in-memory caching optimisations."
     ],
     media: [
-      { type: "image", label: "Tutorial Lobby - Tutor", url: "/images/projects/study-mates/study-mates-tutor-1.png" },
-      { type: "image", label: "Group Assignments - Tutor", url: "/images/projects/study-mates/study-mates-tutor-2.png" },
-      { type: "image", label: "Discussion Topics - Tutor", url: "/images/projects/study-mates/study-mates-tutor-3.png" },
-      { type: "image", label: "Personal Expectations - Student", url: "/images/projects/study-mates/study-mates-student-1.png" },
-      { type: "image", label: "Group Assignemnt - Student", url: "/images/projects/study-mates/study-mates-student-2.png" },
-      { type: "image", label: "Discussion Time - Student", url: "/images/projects/study-mates/study-mates-student-3.png" }
+      // { type: "video", label: "System Demonstration Video", url: "https://www.youtube.com/embed/" },
+      { type: "image", label: "Coding Problem", url: "/images/projects/scriptscore/scriptscore-1.png" },
+      { type: "image", label: "Correct Submission", url: "/images/projects/scriptscore/scriptscore-2.png" },
+      { type: "image", label: "Invalid Submission", url: "/images/projects/scriptscore/scriptscore-3.png" },
+      { type: "image", label: "Author Publishing", url: "/images/projects/scriptscore/scriptscore-4.png" }
     ],
-    tags: ["Python", "Flask", "React", "Socket.IO", "SQLite"],
+    tags: ["AWS", "Docker", "Python", "JavaScript", "ECS", "Lambda", "CloudFront", "DynamoDB", "SQS"],
     links: [
-      { label: "GitHub", url: "https://github.com/TheTrueJM/study-mates-prototype", icon: "code" },
-      { label: "Live Site", url: "https://study-mates-deployment.vercel.app/", icon: "application" }
+      { label: "Architecture Report", url: "/scriptscore-architecture-report", icon: "document" }
     ]
   },
   {
@@ -55,6 +53,28 @@ export const PROJECTS_DATA: Project[] = [
     tags: ["Node.js", "React", "Express", "MySQL", "OpenAPI", "Tailwind CSS", "Material UI"],
     links: [
       { label: "GitHub", url: "https://github.com/TheTrueJM/lookr-rentals", icon: "code" }
+    ]
+  },
+  {
+    title: "Study Mates",
+    year: "Jan - March 2026",
+    description: [
+      "A real-time web application that simplifies the process of forming study groups within university classes. Tutors host shared sessions for students to join and input their individual expectations around teamwork, such as academic performance and availability. A custom-built matching algorithm then automatically assigns students into compatible study groups based on mutual expectations. Students are given a brief socialisation period to discuss and assess each other's potential as future teammates.",
+      "Developed with a Flask backend and React frontend, the application leverages WebSockets (via Socket.IO) to handle live session communication, ensuring updates are synced across all connected users. Tutorial sessions progress through three key stages: lobby, group assignment, and discussion time. This process enables students to receive their group, relocate to it, and converse with their assigned teammates.",
+      "Led a team of 4 developers, establishing structured workflows and task delegations to ensure efficient delivery. The prototype was trialed within real QUT university units, reaching 250+ students over a 2-week pilot period."
+    ],
+    media: [
+      { type: "image", label: "Tutorial Lobby - Tutor", url: "/images/projects/study-mates/study-mates-tutor-1.png" },
+      { type: "image", label: "Group Assignments - Tutor", url: "/images/projects/study-mates/study-mates-tutor-2.png" },
+      { type: "image", label: "Discussion Topics - Tutor", url: "/images/projects/study-mates/study-mates-tutor-3.png" },
+      { type: "image", label: "Personal Expectations - Student", url: "/images/projects/study-mates/study-mates-student-1.png" },
+      { type: "image", label: "Group Assignemnt - Student", url: "/images/projects/study-mates/study-mates-student-2.png" },
+      { type: "image", label: "Discussion Time - Student", url: "/images/projects/study-mates/study-mates-student-3.png" }
+    ],
+    tags: ["Python", "Flask", "React", "Socket.IO", "SQLite"],
+    links: [
+      { label: "GitHub", url: "https://github.com/TheTrueJM/study-mates-prototype", icon: "code" },
+      { label: "Live Site", url: "https://study-mates-deployment.vercel.app/", icon: "application" }
     ]
   },
   {
@@ -170,13 +190,16 @@ export const SKILLS_DATA: SkillCategory[] = [
       {label: "GitHub", icon: "github"},
       {label: "Linux & Bash", icon: "linux"},
       {label: "Docker", icon: "docker"},
-      {label: "AWS", icon: "aws"}, // (EC2, S3)
+      {label: "AWS", icon: "aws"},
       {label: "VS Code", icon: "visual-studio-code"},
       {label: "Visual Studio", icon: "visual-studio"},
       {label: "IntelliJ", icon: "intellij-idea"},
+      {label: "Postman", icon: "postman"},
+      {label: "Insomnia", icon: "insomnia"},
       {label: "Figma", icon: "figma"},
       {label: "Ollama", icon: "ollama"},
       {label: "LM Studio", icon: "lmstudio"},
+      {label: "Claude Code", icon: "claude"},
     ]
   },
   {
@@ -208,11 +231,14 @@ export const SKILLS_DATA: SkillCategory[] = [
       {label: "Problem-Solving", icon: ""},
       {label: "Fast Learner", icon: ""},
       {label: "Communication (Verbal & Written)", icon: ""},
-      {label: "Leadership", icon: ""},
       {label: "Collaboration (Agile)", icon: ""},
+      {label: "Leadership", icon: ""},
+      {label: "Curiosity", icon: ""},
+      {label: "Initiative", icon: ""},
       {label: "Adaptability", icon: ""},
       {label: "Time Management", icon: ""},
       {label: "Organisation", icon: ""},
+      {label: "Attention to Detail", icon: ""},
     ]
   }
 ];
@@ -226,7 +252,7 @@ export const EDUCATION_DATA: TimelineEntry[] = [
     description: [
       "Grade: 7.0 GPA (High Distinction) | WAM: 92%",
       "Minor in IoT and Mobile Technologies",
-      "Key coursework includes Software Development, Web Computing, Algorithms and Complexity, Microprocessors and Digital Systems, Applied Internet of Things, User Experience Fundamentals, Cyber Security",
+      "Key coursework includes Software Development, Systems Programming, Cloud Computing, Algorithms and Complexity, Microprocessors and Digital Systems, Applied Internet of Things, User Experience Fundamentals, Cyber Security",
       "Member of the QUT College of Excellence",
       "QUT Excellence Scholarship (Academic) (2024)",
       "QUT Excellence Prize (Academic) (2025)",
@@ -265,7 +291,7 @@ export const EXPERIENCE_DATA: TimelineEntry[] = [
   {
     role: "Volunteer Peer Learning Facilitator",
     organization: "QUT's STIMulate Learning Support Program",
-    period: "March 2025 - Ongoing",
+    period: "March 2025 - October 2026",
     location: "Brisbane, QLD, Australia",
     description: [
       "Supported students in understanding STEM-related course concepts by clearly explaining content and guiding them through practical problem-solving approaches.",
