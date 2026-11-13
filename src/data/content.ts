@@ -33,7 +33,7 @@ export const PROJECTS_DATA: Project[] = [
     ],
     tags: ["AWS", "Docker", "Python", "JavaScript", "ECS", "Lambda", "CloudFront", "DynamoDB", "SQS"],
     links: [
-      { label: "Architecture Report", url: "/scriptscore-architecture-report", icon: "document" }
+      { label: "Architecture Report", url: "/scriptscore-architecture-report.pdf", icon: "document" }
     ]
   },
   {
