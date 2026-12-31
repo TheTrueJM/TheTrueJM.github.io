@@ -55,7 +55,7 @@ export const PROJECTS_DATA: Project[] = [
     ],
     tags: ["AWS", "Docker", "Python", "JavaScript", "ECS", "Lambda", "CloudFront", "DynamoDB", "SQS"],
     links: [
-      { label: "Architecture Report", url: "/scriptscore-architecture-report.pdf", icon: "document" }
+      { label: "Architecture Report", url: "/media/scriptscore-architecture-report.pdf", icon: "document" }
     ]
   },
   {
@@ -288,11 +288,7 @@ export const EDUCATION_DATA: TimelineEntry[] = [
     location: "Mango Hill, Moreton Bay Region, QLD, Australia",
     description: [
       "Grade: 99.20 ATAR",
-      "Subjects include Digital Solutions, Specialist Mathematics, Mathematical Methods, Physics, General English, Religion & Ethics",
-      "Highest Achievement in Subject Awards: Digital Solutions, Specialist Mathematics, Physics, Religion & Ethics",
-      "Academic Excellence Gold Award (2022 & 2023)",
-      "College Diligence Gold Award (2023)",
-      "AIP's Certificate for Excellence in Physics (2023)"
+      "Subjects include Digital Solutions, Specialist Mathematics, Mathematical Methods, Physics, General English, Religion & Ethics"
     ]
   }
 ];
@@ -338,31 +334,32 @@ export const ACHIEVEMENTS_DATA: Achievement[] = [
   {
     title: "QUT University Medal",
     organization: "QUT (Queensland University of Technology)",
-    date: "2026 (Graduation)",
+    date: "December 2026",
     kind: "award",
-    description: "Awarded for Exceptional Academic Performance in a Bachelor Degree at Graduation (GPA 7.0, WAM 93%)."
-  },
-  {
-    title: "Peer Leadership Program",
-    organization: "QUT (Queensland University of Technology)",
-    date: "June 2026",
-    kind: "certification",
-    description: "Role-readiness training and in-service professional learning for peer leaders at QUT, completed in Semester 1, 2026.",
-    link: { label: "Certificate", url: "/peer-leadership-certificate.pdf", icon: "document" }
+    description: "Awarded for exceptional academic performance in the Bachelor of Information Technology (Computer Science) - with Distinction (GPA 7.0, WAM 93%).",
+    link: { label: "Photo", url: "/media/qut-graduation-medal.jpeg", icon: "photo" }
   },
   {
     title: "QUT Excellence Prize (Academic)",
     organization: "QUT (Queensland University of Technology)",
-    date: "2025 & 2026 (x2)",
+    date: "2025 & 2026 (2 Years)",
     kind: "award",
-    description: "Recognises outstanding academic achievement of maintaining a continuous GPA of 7.0 across all completed semesters in the current course of study."
+    description: "Recognises students who maintain a continuous GPA of 7.0 throughout their current course of study."
   },
   {
     title: "QUT Executive Deans' Commendation for Academic Excellence",
     organization: "QUT (Queensland University of Technology)",
     date: "2024 - 2026 (6 Semesters)",
     kind: "award",
-    description: "Recognises excellent academic results, achieving a Grade Point Average (GPA) of 6.5 or above in the current semester of study."
+    description: "Awarded for achieving a GPA of 6.5 or higher in a semester of the Bachelor of Information Technology, received in each of the six semesters studied."
+  },
+  {
+    title: "Peer Leadership Program",
+    organization: "QUT (Queensland University of Technology)",
+    date: "June 2026",
+    kind: "certification",
+    description: "Role-readiness training and in-service professional learning for peer leaders at QUT.",
+    link: { label: "Certificate", url: "/media/qut-peer-leadership-certificate.pdf", icon: "document" }
   },
   {
     title: "CS50x: Introduction to Computer Science",
@@ -383,9 +380,40 @@ export const ACHIEVEMENTS_DATA: Achievement[] = [
   {
     title: "QUT Excellence Scholarship (Academic)",
     organization: "QUT (Queensland University of Technology)",
-    date: "2024",
+    date: "January 2024",
     kind: "award",
-    description: "Awarded for Outstanding Academic Achievement at High School."
+    description: "Awarded for outstanding academic achievement at high school, on commencement of the degree."
+  },
+  {
+    title: "Year 12 Highest Achievement (x4 Subjects)",
+    organization: "St Benedict's College, Mango Hill",
+    date: "November 2023",
+    kind: "award",
+    description: "Awarded for the highest academic achievement in Specialist Mathematics, Digital Solutions, Physics, and Religion and Ethics."
+  },
+  {
+    title: "Academic Gold Award",
+    organization: "St Benedict's College, Mango Hill",
+    date: "November 2023",
+    kind: "award",
+    description: "Awarded for excellence in academic achievement across Year 12, recognised with the College Academic Gold medal.",
+    link: { label: "Medal", url: "/media/st-benedicts-academic-gold-medal.jpg", icon: "photo" }
+  },
+  {
+    title: "Diligence Gold Award",
+    organization: "St Benedict's College, Mango Hill",
+    date: "2018 - 2023 (Years 7-12)",
+    kind: "award",
+    description: "Awarded for achieving consistent effort and diligence in every subject since Year 7.",
+    link: { label: "Medal", url: "/media/st-benedicts-diligence-gold-medal.jpg", icon: "photo" }
+  },
+  {
+    title: "Certificate for Excellence in Physics",
+    organization: "Australian Institute of Physics (Queensland Branch)",
+    date: "October 2023",
+    kind: "award",
+    description: "Recognises outstanding performance in Senior Physics, conferred by the Institute's Queensland Branch.",
+    link: { label: "Certificate", url: "/media/aip-excellence-in-physics-certificate.pdf", icon: "document" }
   }
 ];
 
