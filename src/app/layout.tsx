@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 
 import SideNavigation from "@/components/SideNavigation";
+import BackToTop from "@/components/BackToTop";
 
 import { ThemeProvider } from "@/components/ThemeProvider";
 
@@ -34,12 +35,22 @@ export const metadata: Metadata = {
 };
 
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f0f" },
+  ],
+};
+
+
 export default function RootLayout({children}: Readonly<{children: React.ReactNode;}>) {
   return (
     <html lang="en" suppressHydrationWarning className="light">
       <body className={`${inter.variable} ${jetBrainsMono.variable} antialiased bg-background text-on-background font-body`}>
+        <a href="#main" className="skip-link">Skip to Content</a>
         <ThemeProvider>
           <SideNavigation />
+          <BackToTop />
           {children}
         </ThemeProvider>
       </body>

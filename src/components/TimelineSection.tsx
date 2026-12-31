@@ -13,14 +13,15 @@ export default function TimelineSection({ title, items }: { title: string; items
         </div>
 
         {/* Timeline with constrained width */}
-        <div className="relative reveal-stagger">
+        <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-2 top-0 bottom-0 w-1 bg-border-subtle surface-transition" />
+          <div className="timeline-line absolute left-2 top-0 bottom-0 w-1 bg-border-subtle surface-transition" aria-hidden="true" />
           
           {items.map((item, index) => (
             <div
               key={index}
-              className="flex"
+              className="timeline-entry flex"
+              style={{ animationDelay: `${index * 90}ms` }}
             >
               {/* Timeline dot */}
               <div className="top-1.5 w-5 h-5 rounded-full border-4 bg-primary border-border-subtle timeline-dot-pulse surface-transition"/>
@@ -36,12 +37,12 @@ export default function TimelineSection({ title, items }: { title: string; items
                     {item.organization}
                   </span>
                   <span className="text-body text-on-background-soft">·</span>
-                  <span className="font-mono text-body-sm text-on-background-soft">
+                  <span className="font-mono text-body-sm text-on-background-muted">
                     {item.period}
                   </span>
                 </div>
 
-                <p className="font-body text-body-sm text-on-background-soft mt-1">
+                <p className="font-body text-body-sm text-on-background-muted mt-1">
                   {item.location}
                 </p>
 

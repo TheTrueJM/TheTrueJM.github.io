@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useTheme } from "@/components/ThemeProvider";
 
 
@@ -23,7 +24,12 @@ const NAV_SECTIONS: SectionLink[] = [
 
 export default function SideNavigation() {
   const { theme, toggleTheme } = useTheme();
+  const pathname = usePathname();
   const [activeId, setActiveId] = useState<string | null>(null);
+
+  // On the homepage the links scroll in place; elsewhere they go home first
+  const isHome = pathname === "/" || pathname === "/index.html";
+  const sectionHref = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 
   useEffect(() => {
     let frame = 0;
@@ -68,7 +74,7 @@ export default function SideNavigation() {
         return (
           <a
             key={section.id}
-            href={`#${section.id}`}
+            href={sectionHref(section.id)}
             aria-current={isActive ? "location" : undefined}
             className={`group flex items-center gap-3 hover:text-accent transition-colors duration-200 ${isActive ? "text-accent" : "text-on-background-muted"}`}
           >

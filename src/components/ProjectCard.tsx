@@ -50,7 +50,7 @@ export default function ProjectCard({ project, isReversed }: { project: Project;
           
           <button
             onClick={() => setIsOverlayOpen(true)}
-            className="absolute top-3 right-3 z-10 w-8 h-8 bg-black/60 hover:bg-black/80 backdrop-blur-sm text-white flex items-center justify-center transition-colors duration-200"
+            className="absolute top-3 right-3 z-10 w-9 h-9 bg-black/60 hover:bg-black/80 backdrop-blur-sm text-white flex items-center justify-center transition-colors duration-200"
             aria-label={`View ${currentMedia.label} fullscreen`}
             title="View fullscreen"
           >
@@ -109,7 +109,7 @@ export default function ProjectCard({ project, isReversed }: { project: Project;
         <div>
           <h3 className="font-headline font-semibold text-subheading text-primary">
             {project.title}
-            <span className="font-body font-normal text-body-sm text-on-background-soft ml-2">
+            <span className="font-body font-normal text-body-sm text-on-background-muted ml-2">
               ({project.year})
             </span>
           </h3>
@@ -137,11 +137,23 @@ export default function ProjectCard({ project, isReversed }: { project: Project;
           {/* Expand/collapse button - always visible */}
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="font-mono text-body-sm text-primary hover:text-accent uppercase tracking-wider hover:underline underline-offset-4 mt-1 mb-3 inline-flex items-center gap-1.5 transition-colors duration-200"
+            className="py-1 -my-1 font-mono text-body-sm text-primary hover:text-accent uppercase tracking-wider hover:underline underline-offset-4 mt-1 mb-3 inline-flex items-center gap-1.5 transition-colors duration-200"
             aria-expanded={isExpanded}
             aria-controls={descriptionId}
           >
             {isExpanded ? "View less" : "View more"}
+            <svg
+              className={`w-3.5 h-3.5 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
           </button>
         </div>
 
@@ -150,7 +162,7 @@ export default function ProjectCard({ project, isReversed }: { project: Project;
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="font-mono text-body-sm text-on-background-muted bg-surface-muted border border-border-subtle rounded-lg px-2.5 py-1"
+              className="skill-pill font-mono text-body-sm text-on-background-muted bg-surface-muted border border-border-subtle rounded-lg px-2.5 py-1"
             >
               {tag}
             </span>
@@ -165,7 +177,7 @@ export default function ProjectCard({ project, isReversed }: { project: Project;
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`font-mono text-body-sm text-primary hover:text-accent uppercase tracking-wider hover:underline underline-offset-4 transition-colors duration-200 ${link.icon ? 'flex items-center gap-1.5' : ''}`}
+              className={`py-1 -my-1 font-mono text-body-sm text-primary hover:text-accent uppercase tracking-wider hover:underline underline-offset-4 transition-colors duration-200 ${link.icon ? 'flex items-center gap-1.5' : ''}`}
             >
               <Icon baseIconName={link.icon} baseFolderName="links" size={18} className="text-base" alt={link.label} hasThemeVariant={true} />
               {link.label}

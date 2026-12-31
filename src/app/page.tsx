@@ -12,7 +12,7 @@ import { HERO_DATA, ABOUT_DATA, PROJECTS_DATA, SKILLS_DATA, EDUCATION_DATA, ACHI
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background theme-transition">
+    <div id="main" className="min-h-screen bg-background theme-transition">
       {/* Hero */}
       <section
         id="hero"

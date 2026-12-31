@@ -23,9 +23,9 @@ export default function Hero({ name, title, tagline }: { name: string; title: st
           {tagline}
         </p>
         
-        {/* Accent line separator - small, centered */}
+        {/* Accent line separator - small, centered, draws outward from the centre */}
         <div
-          className="w-24 h-0.5 bg-accent mx-auto mt-8 hero-stagger"
+          className="hero-line w-24 h-0.5 bg-accent mx-auto mt-8"
         />
       </div>
     </section>

@@ -30,6 +30,8 @@
   --border-medium: #d6d3d1;
   --outline: #e7e5e4;
   --outline-variant: #e7e5e4;
+  --band-text: #171717;
+  --band-muted: #4a4a4a;
 }
 
 /* Dark theme - overrides when .dark class is on html element */
@@ -60,6 +62,8 @@
   --border-medium: #333333;
   --outline: #333333;
   --outline-variant: #2a2a2a;
+  --band-text: #e8e8e8;
+  --band-muted: #c9d6e8;
 }
 
 @theme inline {
@@ -89,6 +93,8 @@
   --color-border-medium: var(--border-medium);
   --color-outline: var(--outline);
   --color-outline-variant: var(--outline-variant);
+  --color-band-text: var(--band-text);
+  --color-band-muted: var(--band-muted);
   --font-display: var(--font-inter);
   --font-headline: var(--font-inter);
   --font-body: var(--font-inter);
@@ -382,6 +388,21 @@ html {
   }
 }
 
+/* Hero accent line - draws outward from the centre instead of fading up */
+@keyframes hero-line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-line {
+  transform-origin: center;
+  animation: hero-line-grow 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.55s backwards;
+}
+
 
 /* Page-wide transition base */
 *, *::before, *::after {
@@ -442,13 +463,24 @@ html.dark body {
   transform: translateX(0);
 }
 
-/* Staggered children reveal */
-.reveal-stagger > *:nth-child(1) { transition-delay: 0ms; }
-.reveal-stagger > *:nth-child(2) { transition-delay: 100ms; }
-.reveal-stagger > *:nth-child(3) { transition-delay: 200ms; }
-.reveal-stagger > *:nth-child(4) { transition-delay: 300ms; }
-.reveal-stagger > *:nth-child(5) { transition-delay: 400ms; }
-.reveal-stagger > *:nth-child(6) { transition-delay: 500ms; }
+/* Staggered children reveal (delays are set per element in the components).
+   `backwards` fill holds each child's start state during its delay and then releases
+   the transform, so hover transforms on the same element keep working afterwards. */
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-visible .timeline-entry,
+.reveal-visible .achievement-card {
+  animation: stagger-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
 
 
 /* Heading accent line animation */
@@ -477,6 +509,19 @@ html.dark body {
 /* Also support :has() selector for direct reveal-visible on parent */
 .reveal-visible:has(.accent-line-animated) .accent-line-animated::after {
   width: 100%;
+}
+
+
+/* Skill and tag pills - respond to the pointer while staying flat and quiet */
+.skill-pill {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.skill-pill:hover {
+  background-color: var(--accent-subtle);
+  border-color: var(--accent-border);
+  color: var(--primary);
+  transform: translateY(-1px);
 }
 
 
@@ -564,6 +609,48 @@ html.dark body {
 }
 
 
+/* Skip link - off-screen until a keyboard user focuses it */
+.skip-link {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: translateY(-160%);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+
+/* Back to top button - fades in once the hero is out of view */
+.back-to-top {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top.is-visible:hover {
+  transform: translateY(-2px);
+}
+
+
 
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -573,8 +660,10 @@ html.dark body {
 
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 
   .reveal-base,
@@ -583,7 +672,10 @@ html.dark body {
     transform: none;
   }
 
-  .project-card-media:hover {
+  .project-card-media:hover,
+  .achievement-card:hover,
+  .skill-pill:hover,
+  .back-to-top.is-visible:hover {
     transform: none;
   }
 }

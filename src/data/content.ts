@@ -423,9 +423,9 @@ export const FOOTER_DATA = {
   year: "2026-2027",
   tagline: "Built with technical precision.",
   contacts: [
-      {label: "Email", url: "mailto:joshua.malinao@proton.me"},
-      {label: "LinkedIn", url: "https://linkedin.com/in/joshua-malinao/"},
-      {label: "GitHub", url: "https://github.com/TheTrueJM"},
-      {label: "Resume", url: "/resume.pdf"},
+      {label: "Email", url: "mailto:joshua.malinao@proton.me", icon: "mail"},
+      {label: "LinkedIn", url: "https://linkedin.com/in/joshua-malinao/", icon: "linkedin"},
+      {label: "GitHub", url: "https://github.com/TheTrueJM", icon: "code"},
+      {label: "Resume", url: "/resume.pdf", icon: "document"},
   ]
 };

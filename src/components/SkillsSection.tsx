@@ -32,7 +32,7 @@ export default function SkillsSection({ categories }: { categories: SkillCategor
                 {category.skills.map((skill) => (
                   <span
                     key={skill.label}
-                    className={`inline-flex items-center ${skill.icon ? 'gap-1' : ''} bg-surface-muted border border-border-subtle rounded-lg px-2.5 py-1 text-body-sm font-mono text-on-background-muted surface-transition`}
+                    className={`skill-pill inline-flex items-center ${skill.icon ? 'gap-1' : ''} bg-surface-muted border border-border-subtle rounded-lg px-2.5 py-1 text-body-sm font-mono text-on-background-muted`}
                   >
                     <Icon baseIconName={skill.icon} baseFolderName="skills" size={16} alt={skill.label} />
                     {skill.label}

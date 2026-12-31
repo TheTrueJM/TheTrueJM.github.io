@@ -35,6 +35,7 @@ export default function AchievementsSection({ title = 'Achievements', items }: A
               <article
                 key={index}
                 className="achievement-card flex flex-col bg-surface-muted border border-border-subtle rounded-lg p-5 surface-transition"
+                style={{ animationDelay: `${Math.min(index * 60, 300)}ms` }}
               >
                 {/* Header row: type icon, type badge, then date on the far right */}
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -74,7 +75,7 @@ export default function AchievementsSection({ title = 'Achievements', items }: A
                         href={item.link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 font-mono text-body-sm text-primary hover:text-accent uppercase tracking-wider hover:underline underline-offset-4 transition-colors duration-200"
+                        className="flex items-center gap-1.5 py-1 -my-1 font-mono text-body-sm text-primary hover:text-accent uppercase tracking-wider hover:underline underline-offset-4 transition-colors duration-200"
                       >
                         <Icon baseIconName={item.link.icon} baseFolderName="links" size={18} alt={item.link.label} hasThemeVariant={true} />
                         {item.link.label}
