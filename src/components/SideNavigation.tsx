@@ -14,8 +14,9 @@ const NAV_SECTIONS: SectionLink[] = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
   { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
+  { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
 

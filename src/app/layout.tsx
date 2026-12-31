@@ -25,10 +25,10 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Joshua Malinao - Portfolio",
-  description: "Computer Science Student Portfolio and Software Engineering Projects",
+  description: "Junior Software Engineer and Information Technology Graduate - Portfolio of Projects, Skills, and Experience.",
   openGraph: {
     title: "Joshua Malinao - Portfolio",
-    description: "Computer Science Student Portfolio and Software Engineering Projects",
+    description: "Junior Software Engineer and Information Technology Graduate - Portfolio of Projects, Skills, and Experience.",
     type: "website",
   },
 };

@@ -21,7 +21,7 @@ export default function ProjectCard({ project, isReversed }: { project: Project;
   return (
     <div className={`flex flex-col lg:flex-row gap-10 ${isReversed ? "lg:flex-row-reverse" : ""}`}>
       {/* Media Section - square, flat design */}
-      <div className="w-full lg:w-112 shrink-0">
+      <div className="w-full lg:w-md shrink-0">
         <div className="w-full h-64 lg:h-80 bg-background-subtle border border-border-subtle rounded-lg overflow-hidden relative group project-card-media surface-transition">
           {isImage ? (
             <button

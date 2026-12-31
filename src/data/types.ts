@@ -32,3 +32,12 @@ export interface TimelineEntry {
   location: string;
   description: string[]; // Array of bullet points
 }
+
+export interface Achievement {
+  title: string;
+  organization: string;
+  date: string;
+  kind: "award" | "certification";
+  description: string;
+  link?: LinkItem;
+}
